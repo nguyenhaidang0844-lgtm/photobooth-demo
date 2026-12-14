@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photobooth chạy thử</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <header class="top">
+    <h1>Photobooth trường, bản chạy thử</h1>
+    <p class="sub">Máy ảnh, chuyển khoản và email ở đây đều là giả lập. Cứ bấm như thật, không có tiền hay email nào đi ra ngoài.</p>
+    <p class="next" aria-live="polite"><span class="tag">Tiếp theo</span><span id="hint">Đang tải…</span></p>
+  </header>
+
+  <div class="grid">
+    <section class="laptop" aria-label="Màn hình booth trên laptop">
+      <div class="bezel"><div class="screen" id="kiosk-wrap"><div class="kiosk" id="kiosk"></div></div></div>
+      <div class="base"></div>
+    </section>
+
+    <section class="phone-col" id="phone-col" aria-label="Điện thoại">
+      <div class="seg" role="tablist" aria-label="Xem điện thoại của ai">
+        <button role="tab" data-act="phone-tab" data-tab="khach" aria-selected="true">Khách</button>
+        <button role="tab" data-act="phone-tab" data-tab="thungan" aria-selected="false">Thu ngân <span class="badge hidden" id="badge-thungan"></span></button>
+        <button role="tab" data-act="phone-tab" data-tab="hopthu" aria-selected="false">Hộp thư <span class="badge hidden" id="badge-hopthu"></span></button>
+      </div>
+      <div class="phone">
+        <div class="phone-in">
+          <div class="sbar"><span id="clock">--:--</span><span>4G</span></div>
+          <div class="addr" id="addr"></div>
+          <div class="pscreen" id="pscreen"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel" aria-label="Bảng điều khiển booth"></section>
+  </div>
+</main>
+<div id="layer"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="qr.js"></script>
+<script src="scene.js"></script>
+<script src="store.js"></script>
+<script src="kiosk.js"></script>
+<script src="phone.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
