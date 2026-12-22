@@ -1,5 +1,4 @@
-/* Bộ tạo mã QR nhỏ cho bản demo: chế độ byte, mức sửa lỗi L hoặc M, phiên bản 1–10.
-   Làm theo ISO/IEC 18004; đã đối chiếu từng ô với thư viện qrcode 1.5.4 ở cả 8 mặt nạ. */
+/* Tạo mã QR: chế độ byte, mức sửa lỗi L hoặc M, phiên bản 1–10, theo ISO/IEC 18004. */
 (function (root) {
   'use strict';
   var EC = {

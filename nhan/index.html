@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhận ảnh</title>
+<link rel="icon" href="../static/img/icon.svg?v=2c6a243e">
+<link rel="stylesheet" href="../static/css/tokens.css?v=a7931e54">
+
+<meta name="theme-color" content="#1E0F76">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../static/css/kiosk.css?v=62242377">
+<link rel="stylesheet" href="../static/css/web.css?v=a91a98b8">
+<script src="../static/js/peerjs.min.js?v=ff9d5471" defer></script>
+<script src="../static/js/save.js?v=7e44a38b" defer></script>
+<script src="../static/js/nhan.js?v=2b0eedf6" defer></script>
+
+</head>
+<body>
+
+<main class="screen song nhan">
+  <div class="fit"><img class="photo" id="photo" alt="Ảnh ghép của bạn"></div>
+  <div class="side">
+    <h1 class="display heading" id="title" role="status">Đang lấy ảnh…</h1>
+    <p class="lead" id="hint" hidden></p>
+    <div class="go">
+      <button type="button" class="btn bien" id="save" hidden>Lưu ảnh</button>
+      <button type="button" class="btn bien" id="again" hidden>Thử lại</button>
+      <a class="btn ghost" href="../">Chụp bằng máy này</a>
+      <p class="notice" id="note" role="status" hidden></p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

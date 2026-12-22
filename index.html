@@ -1,53 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photobooth chạy thử</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinh hoa làng nghề Việt</title>
+<link rel="icon" href="static/img/icon.svg?v=2c6a243e">
+<link rel="stylesheet" href="static/css/tokens.css?v=a7931e54">
+
+<meta name="theme-color" content="#1E0F76">
+<link rel="stylesheet" href="static/css/kiosk.css?v=62242377">
+<link rel="stylesheet" href="static/css/web.css?v=a91a98b8">
+<link rel="apple-touch-icon" href="static/img/icon.png?v=efb6d228">
+<meta name="description" content="Chọn khung, chụp 6 tấm, lưu ảnh về máy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nguyenhaidang0844-lgtm.github.io/photobooth-demo/">
+<meta property="og:title" content="Tinh hoa làng nghề Việt">
+<meta property="og:description" content="Chọn khung, chụp 6 tấm, lưu ảnh về máy.">
+<meta property="og:image" content="https://nguyenhaidang0844-lgtm.github.io/photobooth-demo/static/img/chia-se.jpg?v=47fa970d">
+<script type="application/json" id="web-frames">[{"boxes": [[142, 236, 916, 675], [142, 987, 916, 675], [142, 1738, 916, 675], [142, 2489, 916, 675]], "file": "doc-cham", "height": 3600, "name": "D\u1ecdc Ch\u00e0m", "slots": 4, "thumb": "khung/doc-cham-nho.webp", "url": "khung/doc-cham.webp", "width": 1200}, {"boxes": [[142, 236, 916, 675], [142, 987, 916, 675], [142, 1738, 916, 675], [142, 2489, 916, 675]], "file": "doc-la", "height": 3600, "name": "D\u1ecdc L\u00e1", "slots": 4, "thumb": "khung/doc-la-nho.webp", "url": "khung/doc-la.webp", "width": 1200}, {"boxes": [[142, 236, 916, 675], [142, 987, 916, 675], [142, 1738, 916, 675], [142, 2489, 916, 675]], "file": "doc-luc", "height": 3600, "name": "D\u1ecdc L\u1ee5c", "slots": 4, "thumb": "khung/doc-luc-nho.webp", "url": "khung/doc-luc.webp", "width": 1200}, {"boxes": [[142, 236, 916, 675], [142, 987, 916, 675], [142, 1738, 916, 675], [142, 2489, 916, 675]], "file": "doc-tim", "height": 3600, "name": "D\u1ecdc T\u00edm", "slots": 4, "thumb": "khung/doc-tim-nho.webp", "url": "khung/doc-tim.webp", "width": 1200}, {"boxes": [[142, 236, 916, 675], [142, 987, 916, 675], [142, 1738, 916, 675], [142, 2489, 916, 675]], "file": "doc-do", "height": 3600, "name": "D\u1ecdc \u0110\u1ecf", "slots": 4, "thumb": "khung/doc-do-nho.webp", "url": "khung/doc-do.webp", "width": 1200}, {"boxes": [[190, 367, 972, 1372], [1238, 367, 972, 1372], [190, 1815, 972, 1372], [1238, 1815, 972, 1372]], "file": "ngang-cham", "height": 3600, "name": "Ngang Ch\u00e0m", "slots": 4, "thumb": "khung/ngang-cham-nho.webp", "url": "khung/ngang-cham.webp", "width": 2400}, {"boxes": [[190, 367, 972, 1372], [1238, 367, 972, 1372], [190, 1815, 972, 1372], [1238, 1815, 972, 1372]], "file": "ngang-la", "height": 3600, "name": "Ngang L\u00e1", "slots": 4, "thumb": "khung/ngang-la-nho.webp", "url": "khung/ngang-la.webp", "width": 2400}, {"boxes": [[190, 367, 972, 1372], [1238, 367, 972, 1372], [190, 1815, 972, 1372], [1238, 1815, 972, 1372]], "file": "ngang-luc", "height": 3600, "name": "Ngang L\u1ee5c", "slots": 4, "thumb": "khung/ngang-luc-nho.webp", "url": "khung/ngang-luc.webp", "width": 2400}, {"boxes": [[190, 367, 972, 1372], [1238, 367, 972, 1372], [190, 1815, 972, 1372], [1238, 1815, 972, 1372]], "file": "ngang-tim", "height": 3600, "name": "Ngang T\u00edm", "slots": 4, "thumb": "khung/ngang-tim-nho.webp", "url": "khung/ngang-tim.webp", "width": 2400}, {"boxes": [[190, 367, 972, 1372], [1238, 367, 972, 1372], [190, 1815, 972, 1372], [1238, 1815, 972, 1372]], "file": "ngang-do", "height": 3600, "name": "Ngang \u0110\u1ecf", "slots": 4, "thumb": "khung/ngang-do-nho.webp", "url": "khung/ngang-do.webp", "width": 2400}]</script>
+<script src="static/js/qr.js?v=2bb1244e" defer></script>
+<script src="static/js/save.js?v=7e44a38b" defer></script>
+<script src="static/js/web.js?v=82d2f842" defer></script>
+<script src="static/js/kiosk.js?v=f636170c" defer></script>
+
 </head>
 <body>
-<main class="stage">
-  <header class="top">
-    <h1>Photobooth trường, bản chạy thử</h1>
-    <p class="sub">Máy ảnh, chuyển khoản và email ở đây đều là giả lập. Cứ bấm như thật, không có tiền hay email nào đi ra ngoài.</p>
-    <p class="next" aria-live="polite"><span class="tag">Tiếp theo</span><span id="hint">Đang tải…</span></p>
-  </header>
 
-  <div class="grid">
-    <section class="laptop" aria-label="Màn hình booth trên laptop">
-      <div class="bezel"><div class="screen" id="kiosk-wrap"><div class="kiosk" id="kiosk"></div></div></div>
-      <div class="base"></div>
-    </section>
+<svg class="kho" aria-hidden="true" focusable="false"><symbol id="may" viewBox="0 0 620 660"><path fill="var(--goc)" d="M-6 290L-6 -6L270 -6L545 -6L545 4C546 49 544 62 532 89C516 124 481 148 443 151C418 152 391 149 360 139C348 136 342 134 329 130C323 129 316 127 313 126C293 121 288 120 259 120C228 121 226 121 200 134C160 152 155 157 128 192C102 226 93 256 94 300C94 335 96 342 113 401C121 430 124 444 124 464C125 499 118 520 97 543C76 567 32 586 -2 586C-6 586 -6 586 -6 290Z"/><path fill="var(--may)" fill-rule="evenodd" d="M25 579C25 579 22 578 20 578C14 576 11 575 8 573C6 572 4 571 2 570L0 570L0 566C0 562 0 562 1 562C3 562 5 563 8 566C11 567 19 571 21 572C24 572 30 573 32 572C41 572 43 572 47 570C48 569 51 568 52 568C54 567 64 562 66 561C67 560 68 559 69 559C70 558 71 558 72 557C72 557 74 556 75 555C76 554 78 553 79 552C81 550 84 549 84 549C86 550 72 560 59 566C46 572 26 580 25 579ZM26 567C25 567 24 566 23 566C22 565 20 564 18 564C15 563 15 563 13 561C13 560 12 560 11 559C10 559 9 558 8 556C7 555 6 554 6 554C6 554 5 553 5 552C4 550 3 549 1 549L-0 548L-0 543L0 538L1 538C3 537 3 537 5 534C9 526 16 522 23 522C32 523 37 527 40 536C40 538 42 537 44 536C45 534 45 530 44 527C41 519 37 513 31 510C23 506 18 506 8 511C0 514 -0 514 0 509L0 505L2 504C3 504 6 504 8 502C15 499 25 499 32 502C37 505 43 509 45 513C46 514 46 515 47 516C50 519 52 528 52 533C50 540 46 547 41 550C36 554 34 554 28 554C24 555 21 554 19 552C18 551 16 550 16 549C15 548 13 547 12 546C10 543 8 542 7 543C5 543 6 545 10 548C10 548 11 549 12 551C14 555 18 559 22 560C28 562 35 561 45 558C47 557 55 553 57 552C58 551 59 550 60 550C61 549 62 548 69 544C70 543 73 542 73 542C74 541 76 540 77 539C78 538 80 537 82 537C83 536 85 535 87 534C93 529 96 529 97 533C98 535 98 537 96 537C96 537 94 538 93 539C90 540 89 541 88 541C86 542 85 542 82 544C81 545 79 546 79 546C78 546 77 547 76 548C75 548 73 550 72 550C70 551 69 552 68 553C67 554 66 554 64 555C64 556 62 556 61 557C60 558 57 559 56 560C55 560 54 561 53 562C51 562 49 563 43 565C36 567 30 568 26 567ZM26 549C26 548 26 547 25 546C23 544 22 541 23 539C24 536 27 537 32 541C34 543 35 543 36 543C38 542 40 538 38 538C37 538 34 536 32 534C28 530 26 529 23 529C17 529 12 534 14 539C15 542 18 545 20 546C21 546 22 547 23 548C24 549 25 549 26 549ZM9 476C8 476 7 476 6 475C5 475 2 474 1 474C0 474 0 474 0 470L0 466L3 466C7 466 7 466 6 462C4 458 5 456 8 453C10 450 12 449 17 448C19 448 19 447 18 446C18 443 17 443 14 441C11 439 9 440 7 442C6 445 4 446 1 447L-0 447L-0 440L0 434L1 434C3 434 5 432 5 430C6 427 5 424 1 424L0 424L0 421C0 418 0 418 1 418C3 418 5 417 7 414C8 413 8 412 8 412C9 412 9 411 9 411C9 410 7 405 6 404C6 402 4 399 3 394C3 393 2 392 2 392C1 391 1 391 2 390C2 390 2 389 2 388C2 387 2 387 2 386C3 385 4 384 4 381C5 379 5 378 7 377C9 376 10 375 9 373C9 371 7 370 3 371C-0 372 0 372 0 368C0 364 0 364 1 364C3 364 6 364 8 365C11 367 12 367 17 366C26 365 31 363 36 359C37 358 38 357 39 356C39 356 40 355 40 355C41 354 42 353 42 352C44 350 44 350 45 347C46 346 46 345 47 344C51 337 51 320 47 313C47 312 46 310 46 308C45 306 44 304 44 303C43 302 42 300 41 298C40 296 39 294 38 293C38 292 36 290 36 289C35 288 34 287 34 286C33 285 32 284 32 283C31 282 30 281 30 280C29 280 28 278 27 277C26 276 25 274 24 274C24 273 23 271 22 270C21 269 17 266 16 266C15 266 18 274 20 277C21 278 22 279 22 280C23 281 24 283 24 284C25 284 26 286 27 287C27 289 28 290 29 291C30 292 31 294 31 294C32 295 33 297 34 298C34 299 35 301 36 302C36 303 37 305 38 306C38 307 39 309 40 310C40 311 41 313 41 315C45 324 45 333 42 340C41 341 41 343 40 343C38 350 29 356 21 356C15 356 11 355 6 350C4 348 3 348 1 348C0 348 0 348 0 338L0 329L1 328C3 328 4 328 5 327C8 324 10 323 13 323C18 323 16 326 11 329C6 332 4 336 6 341C9 349 22 348 24 339C24 338 24 337 22 338C16 339 13 336 16 332C17 332 18 330 18 330C19 329 20 328 20 327C22 325 22 323 19 322C18 321 17 320 16 319C13 317 11 316 1 318C0 318 0 318 -0 314L-0 310L2 310C3 310 5 310 7 310C16 309 23 312 28 320C33 327 33 337 28 342C25 346 24 349 26 349C28 349 29 348 33 345C36 342 37 340 38 336C39 331 37 318 34 313C33 312 32 310 31 308C30 307 30 305 29 304C28 303 28 302 27 300C26 299 25 297 24 296C24 295 23 294 22 293C22 292 21 291 20 290C20 289 19 288 18 287C18 285 16 284 16 283C15 282 14 280 13 278C13 276 12 275 11 274C10 273 9 271 8 269C8 268 8 266 7 265C6 264 6 262 5 260C4 255 3 254 1 254C-0 254 -0 254 -0 252C-0 251 0 250 0 250C0 250 1 250 1 250C2 250 3 250 3 248C3 246 2 245 1 245C-0 244 -0 221 1 221C2 221 3 220 4 218C6 214 6 214 8 213C11 211 11 211 12 213C12 214 12 217 10 220C6 230 10 247 20 257C21 258 22 260 23 261C23 262 24 263 25 264C26 264 26 266 27 266C27 267 28 268 29 269C30 270 31 272 32 273C32 274 34 275 34 276C35 277 36 278 36 279C37 280 38 281 38 281C39 282 40 283 40 284C41 285 42 286 43 288C44 289 45 291 45 292C46 293 47 294 47 295C48 296 49 298 49 299C50 301 51 303 52 304C52 305 53 307 53 308C54 309 54 312 55 313C55 315 56 318 56 319C58 326 58 333 55 342C55 343 54 346 54 346C53 348 53 349 52 350C50 352 49 354 49 356C48 358 48 358 50 358C53 358 56 360 57 362C58 363 59 364 60 365C62 368 62 369 63 374C65 382 65 384 64 391C62 397 60 400 56 404C53 408 52 411 54 416C57 421 57 425 55 433C53 438 53 439 52 440C51 441 50 442 50 443C48 445 44 449 43 450C42 451 40 451 40 452C36 454 36 454 27 454C14 454 12 455 12 462C12 466 13 466 16 466C19 466 20 465 20 463C20 460 20 460 21 459C22 458 25 459 26 461C28 464 27 468 22 473C19 476 13 478 9 476ZM36 446C41 444 44 440 47 434C47 433 48 432 48 431C50 428 50 424 49 421C48 420 48 420 48 419C50 416 49 414 44 414C43 414 42 414 40 416C36 418 26 419 24 417C20 415 16 414 15 414C13 414 13 414 13 416C12 417 12 419 12 420C11 424 11 424 12 428C13 432 14 433 15 435C20 439 25 441 29 439C30 438 34 435 34 434C35 432 35 432 36 435C37 436 38 436 38 437C39 437 39 437 33 443C30 445 29 447 30 447C31 448 33 447 36 446ZM27 432C24 432 21 430 20 427C18 423 22 420 26 423C29 425 30 425 32 424C33 424 34 424 34 427C34 428 34 429 34 430C34 430 34 430 33 431C31 432 29 433 27 432ZM36 410C41 409 42 409 44 407C45 407 46 406 47 405C50 403 53 398 55 394C57 388 58 381 56 377C54 368 53 367 50 366C47 366 46 365 47 362C48 360 48 359 47 359C46 359 43 361 42 362C41 362 39 364 38 364C36 365 34 367 33 369C32 372 32 372 26 372C22 372 21 372 18 374C16 374 15 375 14 376C13 376 12 377 12 379C12 380 11 382 11 383C9 387 9 390 11 396C16 408 24 412 36 410ZM28 401C18 398 14 388 20 382C22 379 25 379 28 380C33 382 34 387 28 386C23 385 21 388 25 392C29 396 32 396 37 392C41 387 42 384 38 378C36 375 36 375 38 374C39 372 40 371 41 369C43 366 45 366 45 370C45 373 46 373 46 375C48 379 49 384 48 388C44 396 35 403 28 401ZM49 124C41 122 35 116 34 108C34 106 33 105 32 105C30 104 30 104 26 106C21 110 16 110 7 109C4 108 2 108 1 108C0 108 0 108 0 104C0 102 0 100 0 100C2 100 8 100 9 101C14 102 17 102 24 100C30 98 30 98 33 95C37 91 39 88 41 80C42 78 42 75 43 74C45 70 44 64 41 54C40 50 40 49 38 47C37 46 36 45 36 44C33 39 25 33 18 30C15 29 13 28 13 28C12 28 6 27 3 27L0 27L0 23C0 20 0 19 0 19C3 19 8 20 10 20C12 21 14 21 14 21C19 22 23 24 26 26C27 27 29 28 30 28C31 30 33 31 35 33C36 35 38 36 38 37C39 38 40 40 41 41C43 45 45 46 48 46C50 46 51 46 51 43C52 40 51 40 47 38C44 36 42 35 41 32C41 31 40 31 40 30C33 27 33 23 40 18C50 10 64 8 76 13C83 15 84 16 88 19C92 24 95 24 99 21C107 17 123 19 133 26C142 34 147 43 145 53C144 59 144 58 145 62C147 69 150 71 155 68C156 68 157 67 158 67C160 66 161 65 160 62C160 59 158 59 154 60C149 62 148 60 150 56C153 51 157 50 162 54C172 59 175 69 169 78C161 89 146 94 137 86C132 82 130 82 130 88C129 92 129 94 126 98C119 107 108 112 98 112C90 111 86 110 83 108C79 105 76 106 75 110C72 119 60 126 49 124ZM478 123C474 122 467 117 464 112C458 103 458 92 465 85C468 81 468 80 462 79C449 77 437 60 438 45C438 38 440 33 442 30C445 25 445 23 440 21C432 19 426 10 427 4C428 2 428 2 429 3C430 3 430 4 431 4C433 5 433 4 435 7C437 11 440 14 443 15C446 18 448 18 455 13C462 9 464 9 466 10C470 12 468 15 461 18C456 20 451 26 449 30C443 47 445 60 455 68C459 72 463 73 469 72C472 72 472 71 473 69C474 68 474 67 475 66C477 62 476 60 471 59C469 59 468 58 467 57C466 55 465 53 467 52C468 51 468 51 471 51C474 51 474 50 475 49C476 47 475 46 473 45C471 44 470 43 469 42C468 41 468 41 466 42C461 44 458 50 459 53C459 56 462 60 465 62C467 63 467 64 466 65C464 67 461 66 457 62C452 57 452 49 456 40C458 36 464 30 467 30C468 30 469 30 469 34C469 39 469 39 471 40C474 40 475 41 477 43C477 44 478 44 479 45C483 48 484 50 482 54C480 57 480 59 482 66C482 70 483 71 486 73C491 78 497 79 503 76C507 74 509 73 511 70C512 68 513 68 514 68C514 68 515 67 516 66C519 65 520 65 519 67C519 71 514 78 510 80C510 80 508 81 507 82C504 83 504 83 499 85C493 86 491 86 488 83C486 82 485 80 481 79C479 79 478 78 478 77C477 75 476 75 475 75C474 76 475 76 476 78C478 80 478 82 475 84C466 92 465 104 473 111C478 116 482 115 479 110C475 105 474 102 475 99C477 90 485 86 495 88C500 89 507 89 509 88C514 85 519 82 520 79C521 79 522 77 522 76C525 72 526 65 525 60C525 56 525 56 525 53C527 48 524 44 519 47C517 48 516 49 514 49C513 50 512 50 510 51C508 52 507 52 505 51C504 51 501 51 499 51C494 51 486 47 484 44C483 44 482 42 480 41C478 39 478 39 477 36C475 33 474 32 472 31C471 30 471 30 471 27C472 24 471 19 470 16C469 13 469 13 471 10C476 3 478 2 479 5C480 6 480 10 479 12C479 17 479 20 480 25C481 29 484 34 487 38C492 43 502 45 510 43C511 43 513 42 515 42C518 41 518 41 522 38C525 36 528 34 529 31C529 30 530 28 531 27C534 24 534 21 535 12C536 6 536 5 538 3C539 2 539 2 539 1C539 0 539 0 540 0C542 0 542 0 542 1C542 2 542 2 542 4C544 6 544 6 543 6C542 6 542 6 542 10C542 12 542 14 542 14C542 14 542 16 542 18L543 23L541 25C540 27 539 29 538 30C537 32 537 33 534 36C529 41 529 43 531 47C534 52 534 60 533 67C532 71 529 78 527 81C527 82 526 83 525 84C518 93 507 97 497 95C491 93 489 93 485 96C481 99 480 100 481 103C481 104 481 105 482 106C483 107 483 109 484 109C485 112 487 112 489 111C492 110 492 109 491 106C489 102 490 99 492 99C492 99 495 101 496 102C500 105 500 110 496 116C490 122 484 124 478 123ZM59 116C62 114 66 112 68 108C71 104 71 103 69 99C68 98 68 97 67 96C66 95 65 93 65 92C63 90 62 87 64 85C66 81 69 84 71 90C73 93 75 96 79 98C83 101 83 101 88 102C103 106 110 104 119 96C120 95 122 90 123 88C124 84 123 79 121 78C120 77 115 75 114 75C112 75 111 77 111 80C111 82 111 82 109 83C104 86 103 85 103 80C103 75 99 74 97 77C96 78 96 79 95 79C92 80 92 77 95 75C96 74 97 74 98 72C99 68 101 68 106 70C110 71 111 71 115 70C116 69 118 69 119 69C122 68 123 67 126 62C129 56 129 53 126 47C123 44 122 43 120 41C119 40 119 40 119 40C119 39 118 38 118 37C117 34 117 33 120 34C126 36 131 42 134 49C134 51 135 52 135 53C136 53 136 54 136 54C136 54 136 55 137 55C137 55 137 55 137 54C137 54 137 53 138 53C139 49 138 43 135 39C130 31 124 28 116 27C110 27 109 27 108 27C107 28 106 28 104 27C101 26 100 26 100 27C97 28 97 33 99 36C102 40 103 42 103 50L103 56L101 60C100 61 99 64 99 65C98 67 98 67 96 68C96 68 95 69 94 70C93 72 91 74 88 75C85 76 84 77 83 80C83 80 83 81 81 80C79 79 75 80 71 80C66 82 66 82 64 81C63 80 62 79 61 79C60 79 59 78 58 78C58 78 57 77 57 76C55 73 54 72 52 72C50 72 48 74 49 77C49 81 50 82 54 81C58 80 58 82 55 85C55 86 54 87 54 89C52 93 51 93 50 90C48 88 48 88 45 89C42 91 41 91 42 94C43 96 44 97 47 97C49 97 52 100 53 102C55 105 53 109 50 109C48 109 47 108 46 105C45 102 43 101 41 102C38 104 38 109 42 111C43 112 44 113 45 113C48 116 54 117 59 116ZM98 96C91 95 83 88 83 84C83 82 83 82 85 82C87 82 89 82 90 81C92 81 92 81 92 82C94 87 100 92 104 92C105 92 106 91 108 90C111 88 112 87 112 85C112 83 115 83 116 85C117 87 115 91 113 93C112 93 111 94 111 95C109 97 103 98 98 96ZM6 84C5 84 3 84 2 84L0 84L0 80L0 76L2 76C3 76 5 76 8 76C15 77 19 76 21 71C22 68 22 67 20 65C20 64 19 63 18 62C17 60 17 59 15 58C14 57 13 57 13 56C12 54 6 53 4 55C3 56 4 56 6 57C12 61 11 68 5 68C4 67 2 67 2 67L0 67L-0 57L-0 48L4 48C11 48 15 50 18 53C24 61 27 60 23 51C20 45 12 41 4 40L0 40L0 37L0 34L3 34C15 35 22 39 28 48C34 56 34 67 27 76C22 83 15 86 6 84ZM151 82C156 81 158 79 161 76C165 71 162 69 158 73C155 75 154 75 151 76C145 76 140 72 138 65C137 61 136 60 134 62C132 64 130 68 130 70C130 72 130 72 132 74C134 75 136 76 137 78C139 80 140 80 142 81C146 82 149 83 151 82ZM75 72C79 72 82 70 83 69C84 69 85 68 86 67C94 62 96 53 94 40C93 36 93 35 91 34C91 33 90 31 89 30C87 28 85 26 82 24C82 24 80 23 79 22C70 17 54 17 45 23C38 28 46 34 54 30C63 25 75 30 81 40C85 47 85 52 80 59C78 62 72 66 68 65C63 65 57 59 58 54C58 51 63 46 65 46C68 46 69 48 67 52C65 55 65 56 67 58C69 59 71 58 74 56C79 50 77 43 70 38C66 36 60 37 58 41C57 42 56 43 55 44C51 46 50 49 50 55C50 59 50 60 52 64C55 68 56 69 61 71C66 72 69 73 75 72ZM497 70C493 69 489 62 490 58C491 57 493 56 494 55C496 55 496 55 497 58C499 62 500 62 502 60C507 57 509 57 510 58C511 59 512 60 511 60C509 61 508 63 508 64C508 66 506 68 504 69C502 70 499 70 497 70ZM296 66C292 66 288 63 285 60C283 58 283 57 282 54C282 53 282 52 282 51C281 49 278 50 274 52C273 52 272 53 271 53C269 54 262 54 259 53C255 52 246 46 243 42C238 36 238 37 237 32C235 25 235 22 236 18C238 14 239 12 240 10C241 10 242 8 243 6C243 5 244 4 244 3C245 2 245 2 245 1C245 0 245 0 248 0C251 0 251 0 251 1C251 4 253 6 256 7C258 7 260 8 263 11C264 12 264 15 263 16C261 18 258 17 254 15C252 13 251 12 249 13C247 15 248 17 252 19C253 19 254 20 255 21C260 26 265 26 269 22C273 19 272 13 267 10C265 9 265 9 264 5C263 0 263 0 265 -0C266 -0 266 -0 266 2C266 5 268 6 271 7C274 7 276 7 278 5C280 3 281 4 281 10C281 16 281 19 278 23C273 32 262 35 254 29C252 28 248 23 248 20C247 17 246 17 244 18C241 20 242 25 245 32C248 37 248 37 251 40C256 45 262 46 271 45C277 44 278 44 283 38C286 35 286 36 287 31C288 29 288 28 289 26C291 22 291 20 290 14C289 6 289 4 291 3C293 2 294 3 295 8C296 11 297 12 298 14C298 15 299 16 300 17C301 20 302 20 307 22C315 24 322 22 328 17C331 14 332 12 333 6C334 5 334 3 335 3C335 2 335 1 335 1C335 0 335 0 336 0C338 0 338 0 338 1C338 2 338 2 340 5C343 7 343 8 340 10C336 16 336 19 340 20C342 21 344 21 345 22C348 22 348 22 352 21C358 18 359 17 362 11C363 6 365 5 367 6C368 6 368 6 369 5C371 4 373 4 374 7C374 8 375 9 375 10C376 11 376 12 376 14C377 18 378 20 382 21C385 22 385 23 382 25C379 27 373 24 371 19C370 16 369 15 367 15C364 15 361 21 364 24C364 25 371 29 373 30C378 33 381 32 385 28C389 25 389 24 388 22C388 21 388 21 388 19C389 15 388 13 384 12C381 12 380 11 381 8C382 6 383 5 386 5C388 5 388 5 390 7C391 8 393 10 394 10C400 17 400 26 392 33C389 35 388 36 385 37C378 40 375 40 368 35C365 33 364 34 362 38C360 50 344 59 332 56C330 56 327 55 324 53C320 51 318 52 316 56C312 63 304 68 296 66ZM110 61C108 61 107 59 107 57C106 56 107 55 109 54C113 52 113 50 110 46C108 43 108 40 111 42C112 43 114 44 115 44C118 43 121 48 120 53C120 58 115 62 110 61ZM302 58C304 58 306 56 309 54C313 50 313 49 310 42C307 37 307 36 308 34C309 31 308 30 305 29C302 28 302 27 301 26C300 24 298 23 297 24C295 25 295 27 298 30C301 33 299 36 294 37C290 37 290 41 295 44C298 46 299 47 299 49C299 53 295 54 292 50C290 47 289 47 287 48C284 50 285 52 289 54C290 54 291 55 292 56C295 59 299 60 302 58ZM343 49C346 48 350 45 352 43C355 40 358 32 357 30C356 28 352 26 350 27C348 27 346 31 348 33C348 34 348 34 348 34C348 35 345 37 345 37C344 37 344 37 345 35C346 34 345 33 344 32C342 31 341 30 340 28C339 27 338 26 336 25C334 24 334 24 331 24C329 25 328 26 326 28C324 30 324 30 319 29C315 29 312 30 312 32C311 34 316 42 320 44C323 46 328 48 333 49C335 49 341 49 343 49ZM335 42C328 41 323 36 324 31C325 30 325 30 327 30C329 29 330 30 332 33C335 37 340 40 342 39C344 38 345 40 343 41C340 43 338 43 335 42ZM501 31C493 30 487 23 487 16C487 13 489 8 493 5C495 2 495 2 496 1C496 -0 498 -1 498 1C498 1 498 2 498 2C500 3 501 4 502 6C503 7 504 8 505 9C507 12 507 14 506 16C504 17 503 16 501 14C497 12 496 12 494 14C493 17 494 19 496 21C502 26 509 25 515 18C516 16 516 14 516 11C516 6 516 6 520 4C523 3 524 4 524 6C528 18 513 34 501 31ZM308 15C305 13 305 12 304 9C303 6 303 4 305 4C307 3 307 4 308 6C311 11 313 10 318 5C319 2 320 2 320 1C320 0 320 0 322 0L324 0L324 4C323 10 322 12 317 15C313 17 311 17 308 15ZM347 13C345 13 344 12 344 10C342 7 344 6 349 5C354 4 355 5 354 9C353 12 349 14 347 13Z"/></symbol></svg>
+<main class="kiosk">
 
-    <section class="phone-col" id="phone-col" aria-label="Điện thoại">
-      <div class="seg" role="tablist" aria-label="Xem điện thoại của ai">
-        <button role="tab" data-act="phone-tab" data-tab="khach" aria-selected="true">Khách</button>
-        <button role="tab" data-act="phone-tab" data-tab="thungan" aria-selected="false">Thu ngân <span class="badge hidden" id="badge-thungan"></span></button>
-        <button role="tab" data-act="phone-tab" data-tab="hopthu" aria-selected="false">Hộp thư <span class="badge hidden" id="badge-hopthu"></span></button>
+  <section class="screen song start" id="screen-start" aria-labelledby="start-title">
+    <svg class="may tl" aria-hidden="true"><use href="#may"/></svg>
+    <svg class="may br" aria-hidden="true"><use href="#may"/></svg>
+    <div class="start-text">
+      <div class="start-head">
+        <h1 class="display start-title" id="start-title"></h1>
+        <p class="lead" id="start-lead"></p>
       </div>
-      <div class="phone">
-        <div class="phone-in">
-          <div class="sbar"><span id="clock">--:--</span><span>4G</span></div>
-          <div class="addr" id="addr"></div>
-          <div class="pscreen" id="pscreen"></div>
+      <div class="colors" id="start-colors" role="group" aria-label="Màu khung"></div>
+      <div class="go">
+        <button type="button" class="btn bien" id="start-go" disabled>Bắt đầu chụp</button>
+        <p class="under"><span id="start-price"></span> <button type="button" class="text" id="start-full" hidden>Toàn màn hình</button></p>
+        <p class="notice" id="start-notice" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="frames" id="start-frames" role="group" aria-label="Kiểu khung"></div>
+  </section>
+
+  <section class="screen shoot" id="screen-shoot" aria-label="Chụp ảnh" hidden>
+    <div class="stage" id="stage"><div class="board" id="shoot-board"></div></div>
+    <div class="shoot-bar">
+      <button type="button" class="btn ghost" id="shoot-cancel">Dừng</button>
+      <div class="of"><p class="display" id="shoot-of"></p><div class="pips" id="shoot-pips" aria-hidden="true"></div></div>
+    </div>
+    <div class="call">
+      <div class="display count bien" id="count" hidden></div>
+      <p class="display smile bien" id="smile" hidden>Chụp!</p>
+    </div>
+    <p class="live-note" id="live-note" role="status" hidden></p>
+    <div class="ready" id="ready" hidden>
+      <button type="button" class="btn bien" id="ready-go">Chụp</button>
+      <button type="button" class="btn ghost" id="ready-dem"></button>
+      <button type="button" class="btn ghost" id="ready-cam" hidden>Đổi camera</button>
+    </div>
+    <div class="alert" id="shoot-error" role="alert" hidden>
+      <p class="lead" id="shoot-error-text"></p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="shoot-quit">Về đầu</button>
+        <button type="button" class="btn bien" id="shoot-retry">Thử lại</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen song pick" id="screen-pick" aria-labelledby="pick-title" hidden>
+    <div class="fit" id="pick-fit"><div class="board" id="pick-board"></div></div>
+    <div class="side">
+      <ol class="steps" aria-label="Các bước">
+  <li class="done"><b>1</b><span>Chọn khung</span></li>
+  <li class="done"><b>2</b><span>Chụp</span></li>
+  <li class="on" aria-current="step"><b>3</b><span>Đổi ảnh</span></li>
+  <li><b>4</b><span>Nhận ảnh</span></li>
+</ol>
+      <h2 class="display heading" id="pick-title"></h2>
+      <div class="spares" id="pick-spares"></div>
+      <div class="go">
+        <button type="button" class="btn bien" id="pick-go">Xong</button>
+        <button type="button" class="btn ghost" id="pick-again">Chụp lại</button>
+        <p class="notice" id="pick-notice" role="alert" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen song collect" id="screen-collect" aria-labelledby="collect-title" hidden>
+    <div class="fit"><img class="photo" id="collect-img" alt="Ảnh ghép của bạn" draggable="false"></div>
+    <div class="side">
+      <ol class="steps" aria-label="Các bước">
+  <li class="done"><b>1</b><span>Chọn khung</span></li>
+  <li class="done"><b>2</b><span>Chụp</span></li>
+  <li class="done"><b>3</b><span>Đổi ảnh</span></li>
+  <li class="on" aria-current="step"><b>4</b><span>Nhận ảnh</span></li>
+</ol>
+      <h2 class="display heading" id="collect-title">Ảnh của bạn</h2>
+      <div class="qr-row" id="send" data-lib="static/js/peerjs.min.js?v=ff9d5471" hidden>
+        <div class="qr-o"><canvas class="qr" id="send-qr" role="img" aria-label="Mã QR lấy ảnh về điện thoại"></canvas></div>
+        <div>
+          <p class="lead">Quét để lấy ảnh về điện thoại</p>
+          <p class="notice" id="send-state" role="status"></p>
         </div>
       </div>
-    </section>
+      <div class="go">
+        <button type="button" class="btn bien" id="web-save">Lưu ảnh</button>
+        <button type="button" class="btn ghost" id="web-share" hidden>Chia sẻ</button>
+        <button type="button" class="btn ghost" id="web-print" hidden>In ảnh</button>
+        <button type="button" class="btn ghost" id="collect-done">Lượt mới</button>
+        <p class="notice" id="save-state" role="status" hidden></p>
+      </div>
+    </div>
+  </section>
 
-    <section class="panel" id="panel" aria-label="Bảng điều khiển booth"></section>
+  <div class="idle" id="idle" role="alertdialog" aria-labelledby="idle-title" hidden>
+    <h2 class="display heading" id="idle-title">Sắp về màn hình đầu</h2>
+    <p class="lead">Còn <b id="idle-n"></b> giây.</p>
+    <button type="button" class="btn bien" id="idle-stay">Tiếp tục</button>
+  </div>
+
+  <div class="idle" id="app" role="alertdialog" aria-labelledby="app-title" aria-describedby="app-text" hidden>
+    <h2 class="display heading" id="app-title"></h2>
+    <p class="lead" id="app-text"></p>
+    <a class="btn bien" id="app-open" hidden>Mở Chrome</a>
+    <button type="button" class="btn bien" id="app-copy" hidden>Chép link</button>
+    <button type="button" class="btn ghost" id="app-stay">Chụp ở đây</button>
   </div>
 </main>
-<div id="layer"></div>
-<div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="qr.js"></script>
-<script src="scene.js"></script>
-<script src="store.js"></script>
-<script src="kiosk.js"></script>
-<script src="phone.js"></script>
-<script src="app.js"></script>
+
 </body>
 </html>

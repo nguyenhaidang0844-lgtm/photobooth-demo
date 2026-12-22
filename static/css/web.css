@@ -1,0 +1,35 @@
+/* Phần chỉ có ở bản web: màn chờ bấm chụp, trang nhận ảnh, bản in. */
+
+.text { min-height: 44px; padding: 0 var(--s2); border: 0; background: none; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.text:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+
+.ready { position: absolute; z-index: 5; right: max(var(--k-pad), env(safe-area-inset-right)); top: 50%; transform: translateY(-50%);
+  display: grid; gap: var(--s3); width: calc(clamp(150px, 21vw, 420px) - var(--k-pad) - var(--s3)); }
+.ready .btn { padding-inline: var(--s2); }
+
+.photo { -webkit-touch-callout: default; }
+
+.nhan { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.25fr); }
+.nhan:not(:has(.photo[src])) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.nhan:not(:has(.photo[src])) .fit { display: none; }
+.nhan:not(:has(.photo[src])) .side { justify-items: center; text-align: center; }
+
+@media (max-aspect-ratio: 1/1) {
+  .ready { left: max(var(--k-pad), env(safe-area-inset-left)); top: auto; bottom: max(var(--k-pad), env(safe-area-inset-bottom)); transform: none;
+    grid-auto-columns: minmax(0, 1fr); width: auto; gap: 12px; }
+  .ready .bien { grid-column: 1 / -1; }
+  .ready .ghost { grid-row: 2; }
+  .collect .go, .nhan .go { gap: 12px; }
+  .collect .go > .btn.ghost { flex: 1 0 auto; }
+  .nhan { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+}
+
+.to-in { display: none; }
+@media print {
+  @page { size: 4in 6in; margin: 0; }
+  html, body { background: #fff; overflow: visible; }
+  .kiosk { display: none; }
+  .to-in { display: flex; width: 4in; height: 6in; }
+  .to-in img { width: 100%; height: 100%; object-fit: contain; }
+  .to-in.strip img { width: 50%; }
+}
