@@ -28,9 +28,14 @@
     show(title, hint, true);
   }
 
+  // Ai cũng tạo được mã QR trỏ về trang này, nên chỉ nhận đúng một ảnh JPEG và không tin tên file bên kia gửi.
   function receive(d) {
+    if (photo) return;
+    const bytes = new Uint8Array(d.data);
+    if (bytes[0] !== 0xFF || bytes[1] !== 0xD8) return fail('Chưa lấy được ảnh', 'Quét lại mã QR trên máy chụp.');
     clearTimeout(timer);
-    photo = { blob: new Blob([d.data], { type: 'image/jpeg' }), name: String(d.name) };
+    const name = /^photobooth-[\d-]+\.jpg$/.test(d.name) ? d.name : 'photobooth.jpg';
+    photo = { blob: new Blob([bytes], { type: 'image/jpeg' }), name };
     document.documentElement.dataset.mau = String(d.mau);
     $('photo').src = URL.createObjectURL(photo.blob);
     $('save').hidden = false;
@@ -41,7 +46,7 @@
     stop();
     if (!id) return show('Thiếu mã ảnh', 'Quét lại mã QR trên máy chụp.');
     show('Đang lấy ảnh…');
-    timer = setTimeout(() => fail('Chưa lấy được ảnh', 'Cho điện thoại vào cùng Wi-Fi với máy chụp rồi thử lại.'), WAIT_MS);
+    timer = setTimeout(() => fail('Chưa lấy được ảnh', 'Nối điện thoại vào cùng Wi-Fi với máy chụp rồi bấm Thử lại.'), WAIT_MS);
     peer = new window.Peer(window.PB_SAVE.PEER);
     peer.on('open', () => {
       const conn = peer.connect(id, { reliable: true });
@@ -51,8 +56,8 @@
       });
     });
     peer.on('error', (e) => {
-      if (e.type === 'peer-unavailable') fail('Ảnh không còn trên máy chụp', 'Mã chỉ dùng được khi máy chụp còn mở trang.');
-      else fail('Chưa lấy được ảnh', 'Kiểm tra mạng rồi thử lại.');
+      if (e.type === 'peer-unavailable') fail('Ảnh không còn trên máy chụp', 'Mã hết hạn khi máy chụp đóng trang hoặc đã chụp thêm ba lượt.');
+      else fail('Chưa lấy được ảnh', 'Kiểm tra mạng rồi bấm Thử lại.');
     });
   }
 

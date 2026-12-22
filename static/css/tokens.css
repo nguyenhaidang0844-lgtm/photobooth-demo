@@ -22,26 +22,26 @@
   --hoa: #B9B0E8;        /* hồi văn, chữ phụ */
   --goc: #FF0092; --may: #F9C0E3;     /* mây góc: nền, nét */
   --accent: #F7D246; --accent-ink: #2A14A2;  /* biển tên, nút chính */
-  --o: #F2F0FB; --o-so: #C5BEED;      /* ô ảnh trống, số trong ô */
+  --o: #F2F0FB; --o-so: #8A7BDB;      /* ô ảnh trống, số trong ô */
 
   --radius: 6px;
   --round: 50%;
   --vat: 12px;           /* góc vát */
   --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 32px; --s6: 48px; --s7: 64px;
   --font-text: "Signika", system-ui, sans-serif;
-  --font-display: "Yeseva One", Georgia, serif;
+  --font-display: "Yeseva One", "Times New Roman", serif;
 }
 
 [data-mau="cham"] { --toi: #1E0F76; --toi-2: #251288; --nen: #3118BF; --hoa: #B9B0E8; --goc: #FF0092; --may: #F9C0E3;
-  --accent: #F7D246; --accent-ink: #2A14A2; --o: #F2F0FB; --o-so: #C5BEED; }
+  --accent: #F7D246; --accent-ink: #2A14A2; --o: #F2F0FB; --o-so: #8A7BDB; }
 [data-mau="luc"] { --toi: #00451E; --toi-2: #005224; --nen: #007030; --hoa: #A9D3C1; --goc: #FF4399; --may: #F8D0E4;
-  --accent: #FED8C0; --accent-ink: #00542A; --o: #F0F6F2; --o-so: #B8D7C6; }
+  --accent: #FED8C0; --accent-ink: #00542A; --o: #F0F6F2; --o-so: #4A9A6C; }
 [data-mau="la"] { --toi: #004D02; --toi-2: #005A03; --nen: #007C04; --hoa: #AEDAC2; --goc: #FF674E; --may: #F9D9D3;
-  --accent: #FED3C1; --accent-ink: #005F00; --o: #F0F7F0; --o-so: #B8DAB9; }
+  --accent: #FED3C1; --accent-ink: #005F00; --o: #F0F7F0; --o-so: #419D44; }
 [data-mau="tim"] { --toi: #38359E; --toi-2: #403DAE; --nen: #5A56FF; --hoa: #D8DAFE; --goc: #F068FC; --may: #F7DAFC;
-  --accent: #EFEAE3; --accent-ink: #4A45D6; --o: #F6F6FF; --o-so: #D5D7FF; }
+  --accent: #EFEAE3; --accent-ink: #4A45D6; --o: #F6F6FF; --o-so: #7F7CFF; }
 [data-mau="do"] { --toi: #8A0024; --toi-2: #9A002A; --nen: #DF003A; --hoa: #F9C0BB; --goc: #FF6840; --may: #FCD8CD;
-  --accent: #EDE6DE; --accent-ink: #B3042F; --o: #FDF0F3; --o-so: #F6B8C8; }
+  --accent: #EDE6DE; --accent-ink: #B3042F; --o: #FDF0F3; --o-so: #EA547B; }
 
 /* Nền chung của mọi trang. */
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }
@@ -70,6 +70,6 @@ body {
   -webkit-mask: url("../img/hoi-van.svg") 50% 50% / auto 100% repeat-x; mask: url("../img/hoi-van.svg") 50% 50% / auto 100% repeat-x; }
 
 /* Nền vát góc nằm ở ::before để clip-path không cắt mất viền focus. */
-.bien { position: relative; isolation: isolate; border: 0; background: none; color: var(--accent-ink); }
-.bien::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent);
+.bien, .btn.primary { position: relative; isolation: isolate; border: 0; background: none; color: var(--accent-ink); }
+.bien::before, .btn.primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent);
   clip-path: polygon(var(--vat) 0, calc(100% - var(--vat)) 0, 100% var(--vat), 100% calc(100% - var(--vat)), calc(100% - var(--vat)) 100%, var(--vat) 100%, 0 calc(100% - var(--vat)), 0 var(--vat)); }

@@ -24,11 +24,14 @@
   const MSG = {
     loading: 'Chưa kết nối được với máy booth. Đang thử lại…',
     noFrames: 'Chưa có khung ảnh nào.',
-    offline: 'Mất kết nối với máy booth. Bấm lại để thử.',
+    offline: 'Mất kết nối với máy booth. Bấm lại lần nữa.',
     busy: 'Máy ảnh đang bận. Chờ một chút rồi bấm lại.',
-    badFrame: 'Khung này không còn. Chọn khung khác.',
-    startFail: 'Chưa bắt đầu được. Bấm lại để thử.',
+    badFrame: 'Khung này không còn nữa. Chọn khung khác.',
+    startFail: 'Chưa bắt đầu được. Bấm lại lần nữa.',
     noLive: 'Chưa có hình xem trước. Máy vẫn chụp bình thường.',
+    opening: 'Đang mở webcam…',
+    noWebcam: 'Chưa mở được webcam.\nKiểm tra dây cắm rồi bấm Thử lại.',
+    camLost: 'Camera bị ngắt.\nBấm Thử lại để mở lại.',
     shootOffline: 'Mất kết nối với máy booth.\nBấm Thử lại để chụp tiếp.',
     shootFail: 'Chưa chụp được tấm này.\nBấm Thử lại để chụp tiếp.',
     composeOffline: 'Mất kết nối với máy booth. Bấm Xong để thử lại.',
@@ -351,6 +354,7 @@
         h.replaceChildren(ten);
       } else {
         h.textContent = cfg.event_name;
+        h.classList.toggle('dai', cfg.event_name.length > 30);
       }
     }
     $('start-price').textContent = cfg.price_note || cfg.price_label + ' một lượt, trả sau khi chụp';
@@ -405,7 +409,7 @@
         board.dataset.file = want.file;
         const next = image(want.thumb || want.url, '');  // giải mã xong mới thay để khỏi chớp
         next.className = 'khung';
-        next.decode().catch(() => {}).then(() => {
+        next.decode().catch(() => {}).then(() => {  // ảnh lỗi cũng thay, khung cũ sai màu
           if (board.dataset.file === want.file) board.querySelector('.khung').replaceWith(next);
         });
       }
@@ -477,7 +481,7 @@
       if (r !== run || S.busy) return;
       S.frames = frames;
       if (S.screen === 'start') resetChoice();
-    }).catch(() => {});
+    }).catch(() => {});  // giữ danh sách khung đang có
   }
 
   /* ---------- chụp ---------- */
@@ -495,10 +499,25 @@
     cells = fillBoard($('shoot-board'), S.frame, 'div');
     renderShoot(0);
     aim(0, true);
-    if (host) return host.enter('shoot', { begin: beginWeb, relive });
+    if (host) {
+      S.idle = true;  // chờ khách bấm Chụp
+      return host.enter('shoot', { begin: beginWeb, relive });
+    }
+    if (S.cfg.capture_kind === 'webcam') return openWebcam();
     api('POST', '/api/camera/liveview').catch(() => {});  // xem trước là phụ, chụp vẫn chạy
     startLive();
     countdown();
+  }
+
+  // Booth chụp bằng webcam: có hình rồi mới đếm.
+  async function openWebcam() {
+    const r = run;
+    S.idle = true;
+    $('shoot-error').hidden = true;
+    const res = await relive();
+    if (r !== run) return;
+    if (res === true) countdown();
+    else shootError(MSG.noWebcam);
   }
 
   function beginWeb(seconds) {
@@ -611,6 +630,7 @@
   async function shoot(tries) {
     const r = run;
     const s = S.session;
+    if (S.cfg.capture_kind === 'webcam' && !S.liveVideo) return shootError(MSG.camLost);
     try {
       const pending = api('POST', '/api/session/' + encodeURIComponent(s.id) + '/shoot', undefined, SHOOT_TIMEOUT_MS);
       if (S.cfg.capture_kind === 'webcam') grabWebcam().then((b) => sendWebcamShot(b, r));
@@ -626,7 +646,6 @@
       if (e.code === 'DONE') return go('pick');
       if (e.code === 'NO_SESSION') return go('start');
       if (e.code === 'BUSY' && tries < BUSY_TRIES) return later(BUSY_MS, () => shoot(tries + 1), r);
-      $('smile').hidden = true;
       // 503: hiện nguyên chữ của server; quá giờ hoặc không có chữ: câu chung về máy ảnh.
       if (e.code === 'CAMERA') shootError(e.serverMessage || MSG.shootFail);
       else if (e.code === 'NETWORK') shootError(MSG.shootOffline);
@@ -647,6 +666,7 @@
   }
 
   function shootError(text) {
+    $('smile').hidden = true;
     $('shoot-error-text').textContent = text;
     $('shoot-error').hidden = false;
     S.idle = true;  // khách bỏ đi thì 120 giây sau về màn chờ
@@ -656,6 +676,7 @@
   function retryShot() {
     unlockAudio();
     if (host && host.retry && host.retry()) return;  // bản web: mở lại camera trước
+    if (!host && S.cfg.capture_kind === 'webcam' && !S.liveVideo) return openWebcam();
     countdown();  // đếm lại cho cùng tấm đó: server chưa tính tấm hỏng
   }
 
@@ -669,7 +690,7 @@
     $('live-note').hidden = true;
   }
 
-  // Trả promise: true khi có hình, hoặc lỗi của camera (chỉ bản web cần biết).
+  // Webcam thì trả promise: true khi có hình, hoặc lỗi của camera.
   function startLive() {
     const r = run;
     if (liveEl) liveEl.remove();
@@ -678,10 +699,10 @@
     let stopped = false;
     r.stops.add(() => { stopped = true; });
     if (host) return liveWebcam(r, () => stopped);
-    later(3000, () => { if (!liveEl) say('live-note', MSG.noLive); }, r);
-    if (S.cfg.liveview_kind === 'webcam') liveWebcam(r, () => stopped);
-    else liveFrames(r, () => stopped);
-    return Promise.resolve(true);
+    const webcam = S.cfg.capture_kind === 'webcam';
+    later(webcam ? 1000 : 3000, () => { if (!liveEl) say('live-note', webcam ? MSG.opening : MSG.noLive); }, r);
+    if (S.cfg.liveview_kind === 'webcam') return liveWebcam(r, () => stopped);
+    return liveFrames(r, () => stopped);
   }
 
   // digiCamControl / mock: lấy từng khung JPEG, vẽ xong mới hỏi khung sau. 204 thì giữ khung cũ.
@@ -761,12 +782,15 @@
       await video.play();
       if (stopped()) return stopTracks();
       S.liveVideo = video;  // tấm chụp bằng webcam lấy thẳng từ video này
+      stream.getVideoTracks()[0].addEventListener('ended', () => {  // bị rút dây: video đứng ở khung hình cũ, đừng chụp
+        if (S.liveVideo === video) S.liveVideo = null;
+      });
       mountLive(video, mirror);
       return true;
     } catch (e) {
       stopTracks();
       if (stopped()) return;
-      if (host) return e;
+      if (S.cfg.capture_kind === 'webcam') return e;
       // webcam bị chặn, hỏng hoặc không có: quay về live view của máy ảnh để khách vẫn thấy mình mà tạo dáng
       try {
         await api('POST', '/api/camera/liveview', { fallback: true });

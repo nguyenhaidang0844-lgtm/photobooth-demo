@@ -8,6 +8,7 @@
   const EXTRA_SHOTS = 2;
   const TIMERS = [5, 10, 3];
   const KEEP_PEERS = 3;    // số lượt gần nhất còn gửi được qua mã QR
+  const RECONNECT_MS = 5000;
   const touch = matchMedia('(pointer: coarse)').matches;
   const phone = touch && Math.min(screen.width, screen.height) < 600;
   const { ios, canShare, share, save, PEER } = window.PB_SAVE;
@@ -20,6 +21,7 @@
   let ui = null;
   let hooks = null;
   let live = false;        // camera đang có hình
+  let blocked = false;     // iPhone đã chặn camera: tải lại trang thì Safari mới hỏi lại
   let waiting = null;      // lệnh chụp đang chờ khung hình
   let turn = null;         // { frame, shots: [url] }
   let result = null;       // { blob, url, name, frame, saved }
@@ -31,7 +33,7 @@
   /* ---------- API ---------- */
   async function api(method, url, body) {
     if (url === '/api/config') {
-      return { event_name: 'Tinh hoa làng nghề Việt', countdown_s: seconds, extra_shots: EXTRA_SHOTS, price_note: 'Ảnh chỉ lưu trên máy của bạn.',
+      return { event_name: 'Tinh hoa làng nghề Việt', countdown_s: seconds, extra_shots: EXTRA_SHOTS, price_note: 'Ảnh chỉ lưu trên máy này.',
         liveview_kind: 'webcam', capture_kind: 'webcam', webcam_names: [] };
     }
     if (url === '/api/frames') return FRAMES;
@@ -66,6 +68,7 @@
     if (result) URL.revokeObjectURL(result.url);
     turn = null;
     result = null;
+    waiting = null;
   }
 
   // Cắt giữa như booth/compose.py, ghép ở cỡ in 600 dpi.
@@ -130,6 +133,7 @@
   }
 
   async function nextCamera() {
+    $('ready-cam').disabled = true;
     if (touch) {
       cam.facing = cam.facing === 'user' ? 'environment' : 'user';
     } else {
@@ -142,13 +146,13 @@
 
   function cameraText(e) {
     const n = (e && e.name) || '';
-    if (!navigator.mediaDevices) return 'Trình duyệt này không mở được camera.\nDùng Chrome hoặc Safari bản mới.';
+    if (!navigator.mediaDevices) return 'Trình duyệt này không mở được camera.\nMở trang bằng Chrome hoặc Safari bản mới.';
     if (n === 'NotAllowedError' || n === 'SecurityError') {
-      return ios ? 'Camera đang bị chặn.\nVào Cài đặt, Safari, Camera, chọn Cho phép, rồi bấm Thử lại.'
+      return ios ? 'Camera đang bị chặn.\nBấm Thử lại rồi chọn Cho phép. Nếu vẫn bị chặn, mở Cài đặt của máy, vào Safari và cho phép Camera.'
         : 'Camera đang bị chặn.\nBấm biểu tượng bên trái địa chỉ trang, cho phép Camera, rồi bấm Thử lại.';
     }
     if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'Không tìm thấy camera.\nCắm camera rồi bấm Thử lại.';
-    if (n === 'NotReadableError' || n === 'AbortError') return 'Camera đang được ứng dụng khác dùng.\nTắt ứng dụng đó rồi bấm Thử lại.';
+    if (n === 'NotReadableError' || n === 'AbortError') return 'Ứng dụng khác đang dùng camera.\nTắt ứng dụng đó rồi bấm Thử lại.';
     return 'Chưa mở được camera.\nBấm Thử lại.';
   }
 
@@ -171,6 +175,7 @@
     if (res === undefined) return;  // đã rời màn chụp
     ui.say('live-note', '');
     if (res !== true) {
+      blocked = ios && res.name === 'NotAllowedError';
       $('ready').hidden = true;
       ui.shootError(cameraText(res));
       return;
@@ -184,6 +189,10 @@
   // Tấm trước hỏng mà camera vẫn chạy thì chụp tiếp luôn, không phải mở lại.
   function retry() {
     if (live) return false;
+    if (blocked) {
+      location.reload();
+      return true;
+    }
     $('shoot-error').hidden = true;
     openLive();
     return true;
@@ -237,7 +246,7 @@
     try {
       await loadPeer();
     } catch (e) {
-      return;
+      return;  // không có mạng: khách vẫn lưu được ngay trên máy này
     }
     if (res !== result) return;
     const id = Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => (b % 36).toString(36)).join('');
@@ -253,21 +262,25 @@
     });
     peer.on('connection', (conn) => {
       conn.on('open', async () => {
-        state('Đang gửi…');
+        state('Đang gửi ảnh…');
         conn.send({ name: res.name, mau: res.mau, data: await res.blob.arrayBuffer() });
       });
       conn.on('data', (d) => {
         if (d !== 'ok') return;
         res.saved = true;
-        state('Điện thoại đã nhận.');
+        state('Điện thoại đã nhận ảnh.');
       });
     });
-    peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
+    peer.on('disconnected', () => setTimeout(() => {
+      if (peer.disconnected && !peer.destroyed) peer.reconnect();
+    }, RECONNECT_MS));
     peer.on('error', () => { if (!peer.open && res === result) box.hidden = true; });
   }
 
   /* ---------- in: giấy 4×6, dải thì hai bản cạnh nhau ---------- */
   async function print() {
+    const button = $('web-print');
+    button.disabled = true;
     const { frame, url } = result;
     const strip = frame.height / frame.width >= 2.5;
     const sheet = ui.el('div', strip ? 'to-in strip' : 'to-in');
@@ -279,8 +292,9 @@
     }
     document.querySelectorAll('.to-in').forEach((e) => e.remove());
     document.body.append(sheet);
-    await Promise.all([...sheet.children].map((im) => im.decode().catch(() => {})));
+    await Promise.all([...sheet.children].map((im) => im.decode().catch(() => {})));  // ảnh lỗi thì hộp thoại in vẫn mở
     window.print();
+    button.disabled = false;
   }
 
   /* ---------- theo màn ---------- */
@@ -354,7 +368,7 @@
       $('web-print').hidden = false;
       const full = $('start-full');
       const draw = () => { full.hidden = !document.fullscreenEnabled || Boolean(document.fullscreenElement); };
-      full.addEventListener('click', () => document.documentElement.requestFullscreen().catch(() => {}));
+      full.addEventListener('click', () => document.documentElement.requestFullscreen().catch(() => {}));  // bị từ chối thì dùng như thường
       document.addEventListener('fullscreenchange', draw);
       draw();
     }

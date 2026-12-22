@@ -12,7 +12,7 @@
       await navigator.share({ files: [fileOf(blob, name)] });
       return true;
     } catch (e) {
-      if (e.name === 'AbortError') return false;
+      if (e.name === 'AbortError' || e.name === 'InvalidStateError') return false;  // khách đóng bảng, hoặc bảng trước còn mở
       throw e;
     }
   }
@@ -30,10 +30,10 @@
   // Trả câu để hiện cho khách, rỗng nếu khách bấm huỷ.
   async function save(blob, name) {
     if (ios && canShare(blob, name)) {
-      return (await share(blob, name)) ? 'Đã lưu.' : '';
+      return (await share(blob, name)) ? 'Đã xong.' : '';
     }
     download(blob, name);
-    return ios ? 'Ảnh nằm trong app Tệp, mục Tải về.' : 'Đã tải về máy.';
+    return ios ? 'Ảnh nằm trong app Tệp, mục Tải về.' : 'Đã tải ảnh về máy.';
   }
 
   // Hai máy nối thẳng với nhau. Trạm trung chuyển mặc định của PeerJS không còn chạy.
